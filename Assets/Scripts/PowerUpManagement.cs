@@ -312,28 +312,7 @@ public class PowerUpManagement : MonoBehaviour
 
     public void OpenAnalytics()
     {
-        try
-        {
-            string targetPath = Path.Combine(Application.persistentDataPath, "analytics.exe");
-
-            if (File.Exists(targetPath))
-            {
-                System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
-                startInfo.FileName = targetPath;
-                startInfo.WorkingDirectory = Application.persistentDataPath;
-
-                System.Diagnostics.Process.Start(startInfo);
-                UnityEngine.Debug.Log("<color=green>Успешный запуск аналитики из AppData: </color>" + targetPath);
-            }
-            else
-            {
-                UnityEngine.Debug.LogError("<color=red>Файл не найден в AppData!</color> Искал здесь: " + targetPath);
-            }
-        }
-        catch (Exception e)
-        {
-            UnityEngine.Debug.LogError("Ошибка запуска аналитики: " + e.Message);
-        }
+        StatisticsManager.LaunchAnalytics();
     }
 
     private void ResetHold()

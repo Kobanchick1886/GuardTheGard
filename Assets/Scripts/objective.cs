@@ -433,28 +433,7 @@ public class objective : MonoBehaviour
 
     public void OpenAnalytics()
     {
-        try
-        {
-            string targetPath = System.IO.Path.Combine(Application.persistentDataPath, "analytics.exe");
-
-            if (System.IO.File.Exists(targetPath))
-            {
-                System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
-                startInfo.FileName = targetPath;
-                startInfo.WorkingDirectory = Application.persistentDataPath;
-
-                System.Diagnostics.Process.Start(startInfo);
-                UnityEngine.Debug.Log("<color=green>Успешный запуск аналитики из AppData: </color>" + targetPath);
-            }
-            else
-            {
-                UnityEngine.Debug.LogError("<color=red>Файл не найден в AppData!</color> Искал здесь: " + targetPath);
-            }
-        }
-        catch (System.Exception e)
-        {
-            UnityEngine.Debug.LogError("Ошибка запуска аналитики: " + e.Message);
-        }
+        StatisticsManager.LaunchAnalytics();
     }
 
     public void CountEnemyDeath()
